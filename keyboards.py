@@ -15,9 +15,18 @@ def get_reason_keyboard():
         ("🤥 Фейк/дезинформация", "fake"),
         ("😠 Оскорбления", "insult"),
         ("📢 Спам", "spam"),
-        ("📌 Другое", "other")
+        ("📌 Другое", "other"),
     ]
     for text, data in reasons:
         kb.button(text=text, callback_data=data)
     kb.adjust(2)
+    
+    kb.button(text="⬅️ Назад", callback_data="back")
+    
+    return kb.as_markup()
+
+def get_back_keyboard():
+    """Клавиатура с кнопкой назад (для отмены)"""
+    kb = InlineKeyboardBuilder()
+    kb.button(text="⬅️ Назад", callback_data="back_to_main")
     return kb.as_markup()
